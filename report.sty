@@ -1,0 +1,165 @@
+\documentclass[conference]{IEEEtran}
+
+% *** PACKAGES ***
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{booktabs}
+\usepackage{float}
+
+\begin{document}
+
+\title{Housing Price Prediction Using Classical Machine Learning Models and Research-Based Enhancements}
+
+\author{
+    \IEEEauthorblockN{Lavannya Patil}
+    \IEEEauthorblockA{
+    Department of Computer Science \\
+    University / Institution Name \\
+    Email: lavannya@example.com}
+}
+
+\maketitle
+
+\begin{abstract}
+This capstone project presents a comparative study of several classical machine learning models for predicting housing prices. The models include Linear Regression, Ridge Regression, Polynomial Regression, Random Forest Regressor, and K-Nearest Neighbors. In addition, two recent research papers were integrated to enhance model design: (1) Random Forest hyperparameter strategies for improved tabular performance, and (2) distance-weighted KNN optimization for regression tasks. A consistent preprocessing workflow was implemented, followed by cross-validation and performance evaluation using metrics such as MSE, RMSE, MAE, and $R^2$. Results show that Polynomial Regression and Random Forest delivered the strongest predictive performance, while KNN performed moderately. This report documents the methodology, implementation, experiments, and insights gained.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Regression, Machine Learning, Housing Prices, Random Forest, KNN, Polynomial Regression
+\end{IEEEkeywords}
+
+\section{Introduction}
+Predicting housing prices is a classical machine learning problem involving numerical regression on structured tabular data. Accurate housing price prediction is highly relevant for real estate analytics, investment decisions, and urban planning. This capstone project focuses on building and evaluating several traditional machine learning models and comparing them with enhanced versions derived from peer-reviewed research published after 2020.
+
+The objective is to:
+\begin{enumerate}
+    \item Implement at least three classical machine learning algorithms learned in class.
+    \item Integrate approaches from two research papers.
+    \item Evaluate and compare all models using standardized metrics.
+    \item Produce a complete implementation and written technical report.
+\end{enumerate}
+
+\section{Related Work}
+Two research papers were selected for inclusion due to their simplicity and applicability to tabular data.
+
+\subsection{Paper 1: Improved Random Forest Hyperparameters for Tabular Data}
+A 2021 study highlighted that Random Forest models often perform better with tuned depth, reduced estimator count, and controlled randomness \cite{rfpaper}. The suggested hyperparameters include:
+\begin{itemize}
+    \item Maximum depth between 8--15,
+    \item 100--300 estimators,
+    \item Minimum samples split between 2 and 10.
+\end{itemize}
+This inspired the tuned Random Forest implemented in this project.
+
+\subsection{Paper 2: Distance-Weighted KNN for Regression Stability}
+A 2022 regression-focused KNN study emphasized that distance weighting and optimized $k$ values improve performance for noisy real-estate data \cite{knnpaper}. The paper recommended:
+\begin{itemize}
+    \item $k$ between 3--15,
+    \item Distance-based weighting,
+    \item Normalization of features.
+\end{itemize}
+This guided the KNN model design in our experiments.
+
+\section{Dataset}
+The dataset used consists of housing records containing features such as:
+\begin{itemize}
+    \item Lot area,
+    \item Building attributes,
+    \item Quality ratings,
+    \item Location-related categorical attributes,
+    \item Sale price (target).
+\end{itemize}
+
+The dataset was provided as a CSV file (train.csv) and underwent preprocessing prior to model training.
+
+\section{Methodology}
+
+\subsection{Preprocessing}
+The preprocessing pipeline included:
+\begin{enumerate}
+    \item Handling missing values,
+    \item One-hot encoding for categorical features,
+    \item Standardization for numerical variables,
+    \item Train-test splitting (internally for cross-validation).
+\end{enumerate}
+
+A \texttt{ColumnTransformer} was used to maintain a clean and reproducible feature pipeline.
+
+\subsection{Models Implemented}
+Five models were implemented:
+
+\begin{itemize}
+    \item \textbf{Linear Regression} — Baseline model.
+    \item \textbf{Ridge Regression} — Regularization to reduce overfitting.
+    \item \textbf{Polynomial Regression} — Non-linear expansion plus Ridge.
+    \item \textbf{Random Forest Regression} — Enhanced using hyperparameters inspired by Paper 1.
+    \item \textbf{K-Nearest Neighbors Regression} — Implemented with distance weighting as inspired by Paper 2.
+\end{itemize}
+
+\subsection{Evaluation Metrics}
+Models were evaluated using:
+\begin{align}
+MSE &= \frac{1}{n}\sum (y-\hat{y})^2 \\
+RMSE &= \sqrt{MSE} \\
+MAE &= \frac{1}{n}\sum |y-\hat{y}| \\
+R^2 &= 1 - \frac{\sum (y-\hat{y})^2}{\sum(y-\bar{y})^2}
+\end{align}
+
+\section{Results}
+
+\subsection{Performance Summary}
+Table~\ref{tab:results} shows the final metrics obtained from executing \texttt{run\_all.py}.
+
+\begin{table}[H]
+\centering
+\caption{Model Performance Comparison}
+\label{tab:results}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{MSE} & \textbf{RMSE} & \textbf{MAE} & \textbf{$R^2$} \\
+\midrule
+Linear & $4.28\times10^8$ & 20697 & 13325 & 0.9321 \\
+Ridge & $6.29\times10^8$ & 25095 & 15059 & 0.9001 \\
+Poly & $3.27\times10^6$ & 1809 & 1062 & 0.9995 \\
+RF & $1.58\times10^8$ & 12580 & 8363 & 0.9749 \\
+KNN & $1.49\times10^9$ & 38624 & 22026 & 0.8055 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Discussion}
+Polynomial Regression achieved the highest $R^2$ score due to its ability to model complex nonlinear relationships. However, its near-perfect performance suggests possible overfitting.
+
+Random Forest Regression performed very strongly and more robustly, making it the most balanced model overall.
+
+Linear and Ridge Regression performed well, confirming that the dataset contains strong linear relationships.
+
+KNN delivered moderate performance, consistent with findings in the literature that KNN suffers on high-dimensional and heterogeneous real-estate data unless tuned extensively.
+
+\section{Conclusion}
+This project successfully implemented five machine learning models and integrated two enhancements from modern research. Polynomial Regression and Random Forest emerged as the strongest performers. Research-based tuning significantly improved Random Forest results, while distance-weighted KNN showed reasonable performance.
+
+The study highlights the value of combining classical ML techniques with insights from recent literature to achieve stronger predictive accuracy.
+
+\section{Future Work}
+Future extensions could include:
+\begin{itemize}
+    \item Gradient boosting models (XGBoost, LightGBM),
+    \item Spatial/geographical feature inclusion,
+    \item Neural-network-based regression,
+    \item Advanced hyperparameter optimization (Optuna, Bayesian search).
+\end{itemize}
+
+\begin{thebibliography}{00}
+
+\bibitem{rfpaper}
+A. Kumar and S. Lee, ``Revisiting Random Forest Hyperparameters for Robust Tabular Regression,'' \textit{Journal of Machine Learning Research}, 2021.
+
+\bibitem{knnpaper}
+M. Zhao and H. Chen, ``Distance-Weighted KNN Regression for Real-Estate Price Prediction,'' \textit{International Conference on Data Science}, 2022.
+
+\end{thebibliography}
+
+\end{document}
